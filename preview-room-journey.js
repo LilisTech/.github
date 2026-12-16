@@ -93,6 +93,32 @@
     section.focus({ preventScroll: true });
   }
 
+  async function showRelease() {
+    const release = document.getElementById('lilis-release');
+    const [status, download] = release.children;
+    status.textContent = '正在查询最新版本…';
+    status.hidden = false;
+    download.hidden = true;
+    try {
+      const response = await fetch('https://api.github.com/repos/LilisTech/LilisAgent/releases/latest', {
+        method: 'HEAD', signal: AbortSignal.timeout(6000), referrerPolicy: 'no-referrer'
+      });
+      if (response.status === 404) {
+        status.textContent = '首个公开版本准备中';
+        return;
+      }
+      if (!response.ok) throw new Error('GitHub Releases HTTP ' + response.status);
+      status.hidden = true;
+    } catch (error) {
+      status.textContent = '暂时无法查询最新版本。';
+      download.querySelector('a').textContent = '前往 GitHub 查看 ↗';
+      console.error('GitHub Releases', error);
+    }
+    download.hidden = false;
+  }
+
+  let releaseRequested = false;
+
   function enterWebsite(target, updateHistory = true) {
     if (!sections.has(target)) return;
     if (artworkTimeline) gsap.killTweensOf(artworkTimeline);
@@ -101,6 +127,10 @@
     stage.inert = true;
     stage.setAttribute('aria-hidden', 'true');
     website.inert = false;
+    if (!releaseRequested) {
+      releaseRequested = true;
+      showRelease();
+    }
     website.removeAttribute('aria-hidden');
     if (updateHistory && location.hash !== target) history.pushState(null, '', target);
     focusSection(target);

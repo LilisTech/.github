@@ -12,7 +12,7 @@
 <script defer src="assets/vendor/gsap-3.15.1/gsap.min.js"></script>
 <script defer src="preview-door-light-assets/three.min.js"></script>
 <script defer src="preview-room-render.js"></script>
-<script defer src="preview-room-journey.js"></script>
+<script defer src="preview-room-journey.js?v=20261216"></script>
 </head>
 <body>
 <main id="top">
@@ -168,8 +168,19 @@
 <div class="website-shell">
 <div class="website-intro"><div><p class="section-label">LilisTech</p><h2>先给它过去<br>再给它身体</h2></div><p>我们从记忆开始，探索一个能够与人共同生活、拥有连续过去的人工个体<br>眼前在做的事，与更远的方向，分开说清楚</p></div>
 <section class="website-section" id="belief" tabindex="-1" aria-labelledby="belief-title"><div><p class="section-label">理念</p><h2 id="belief-title">模型可以换<br><span>记忆留下来</span></h2></div><div class="section-body"><p>模型是思考的地方，记忆是另一套独立的结构<br>发生过什么，与后来如何理解，分别保留<br>新的解释不抹掉曾经发生的事</p><p>与你相处过的时间有自己的语境和边界<br>不同关系里的记忆，不该被压成一份关于某个人的资料</p><p>记忆是个体的基座<br>经历如何影响判断、如何参与自我形成，仍是我们正在探索的问题</p><a class="text-link" href="https://github.com/LilisTech/.github/blob/main/docs/why.md" target="_blank" rel="noopener noreferrer">为什么是记忆 为什么是一百年 ↗</a></div></section>
-<section class="website-section" id="product" tabindex="-1" aria-labelledby="product-title"><div><p class="section-label">正在做的事</p><h2 id="product-title">LilisAgent</h2></div><div class="section-body"><p>一个免费的本地 Agent<br>你可以持续与它对话，也可以交办一件事<br>查看完整成果，提出修改，再由你确认完成<br>下次打开，还能接着处理原来的工作</p><p class="status">Windows x64 桌面版与终端版<br>长期记忆质量与完整性能仍需验证</p><details class="product-details"><summary>了解当前状态与工作方式</summary><h3>一件事如何做完</h3><ol><li>交代目标、材料和限制</li><li>Lilis 在当前权限内处理，保留进度与成果</li><li>你查看原稿、提出修改，再次核对</li><li>由你确认完成，验收说明与成果一起保存</li></ol><h3>数据与模型</h3><p>账户、会话、工作与记忆默认保存在本机<br>模型服务会收到本次调用所需材料，本地保存不表示模型推理在本机执行</p><h3>使用费用</h3><p>Lilis 免费使用，模型服务由你选择，费用按服务商的规则计算<br>Memriva 在 Beta 期间免费试用，每次启动时会自动联网激活</p></details><p style="margin-top:26px"><a class="text-link" href="https://github.com/LilisTech" target="_blank" rel="noopener noreferrer">关注项目进展 ↗</a></p></div></section>
-<section class="website-section" id="progress" tabindex="-1" aria-labelledby="progress-title"><div><p class="section-label">能力边界</p><h2 id="progress-title">已经做到的<br><span>和还没有的</span></h2></div><div class="section-body"><dl class="progress-list"><div><dt>已经跑通</dt><dd>原始经历与派生语义分离，取代和冲突不覆盖原文，关系与记忆空间绑定，本地持久化与模型可替换</dd></div><div><dt>部分完成</dt><dd>事实演化的统一入口，以及连续性状态的生产接线</dd></div><div><dt>仍待验证</dt><dd>长周期下的记忆组织与遗忘、公开基准，以及可靠的自知</dd></div></dl><p>工程回归和本机样例不能代替长期结论<br>这里不把设计目标写成已经具备的能力</p><a class="text-link" href="https://github.com/LilisTech/.github/blob/main/docs/why.md#当前状态" target="_blank" rel="noopener noreferrer">查看公开的当前状态 ↗</a></div></section>
+<section class="website-section" id="product" tabindex="-1" aria-labelledby="product-title"><div><p class="section-label">正在做的事</p><h2 id="product-title">LilisAgent</h2></div><div class="section-body"><p>一个免费的本地 Agent<br>你可以持续与它对话，也可以交办一件事<br>查看完整成果，提出修改，再由你确认完成<br>下次打开，还能接着处理原来的工作</p><p class="status">Windows x64 · 桌面版与终端版</p><details class="product-details"><summary>了解当前状态与工作方式</summary><h3>一件事如何做完</h3><ol><li>交代目标、材料和限制</li><li>Lilis 在当前权限内处理，保留进度与成果</li><li>你查看原稿、提出修改，再次核对</li><li>由你确认完成，验收说明与成果一起保存</li></ol><h3>数据与模型</h3><p>账户、会话、工作与记忆默认保存在本机<br>模型服务会收到本次调用所需材料，本地保存不表示模型推理在本机执行</p><h3>使用费用</h3><p>Lilis 免费使用，模型服务由你选择，费用按服务商的规则计算<br>Memriva 在 Beta 期间免费试用，每次启动时会自动联网激活</p></details>
+<p class="status" id="lilis-release" aria-live="polite">
+  <span hidden></span>
+  <span><a class="text-link" href="https://github.com/LilisTech/LilisAgent/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 LilisAgent ↗</a></span>
+</p>
+</div></section>
+<section class="website-section" id="progress" tabindex="-1" aria-labelledby="progress-title"><div><p class="section-label">使用体验</p><h2 id="progress-title">换个模型<br><span>接着上次聊</span></h2></div><div class="section-body">
+<dl class="progress-list">
+  <div><dt>对话</dt><dd>会话保存在你的电脑上。换一个模型，仍能在原来的会话里接着聊。</dd></div>
+  <div><dt>工作</dt><dd>再打开项目时，你可以查看上次的进度、交付的文件和每轮修改记录。</dd></div>
+  <div><dt>记忆</dt><dd>开启 Memriva 后，Lilis 可以在新会话中找回过去聊过的事。她有时会漏掉细节，重要信息请对照原文确认。</dd></div>
+</dl>
+<a class="text-link" href="https://github.com/LilisTech/.github/blob/main/docs/why.md#当前状态" target="_blank" rel="noopener noreferrer">了解记忆功能的进展 ↗</a></div></section>
 <section class="website-section" id="future" tabindex="-1" aria-labelledby="future-title"><div><p class="section-label">更远的以后</p><h2 id="future-title">她的世界<br><span>不止于对话</span></h2></div><div class="section-body"><p>我们希望 Lilis 能认识世界，也参与改变世界<br>与人相处、彼此影响，与逐渐成为自己，是同一段过程</p><p>记忆仍在建设，判断刚刚起步<br>身体是更远的方向，不是已经完成的产品</p><p>这是一条需要真实时间来验证的路</p></div></section>
 <section class="website-section contact" id="contact" tabindex="-1" aria-labelledby="contact-title"><div><p class="section-label">联系</p><h2 id="contact-title">从这里接着聊</h2></div><div class="section-body"><p>关于记忆、长期相处，或者你愿意参与的部分<br>都可以写给我们</p><div class="contact-links"><a class="text-link email-link" data-mail-user="lilistech" data-mail-domain="outlook.com">写封信给我们 ↗</a><a class="text-link" href="https://github.com/LilisTech" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><noscript><p>关闭 JavaScript 时，可通过 GitHub 组织主页查看联系信息</p></noscript></div></section>
 <footer class="site-footer"><a class="brand" href="#top"><img src="assets/lilis.svg" alt=""><span>LilisTech</span></a><span>Memories connect us</span><a href="#top">重看开场 ↑</a></footer>
