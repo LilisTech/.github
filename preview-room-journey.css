@@ -1,0 +1,11 @@
+/* The opening keeps its approved composition; later acts move inside one room. */
+.enhanced .copy { width: 100%; height: var(--opening-copy-height); }
+.room-scene { opacity: 0; }
+.room-art { isolation: isolate; }
+.room-art #room-camera { will-change: transform; }
+.room-render { position: absolute; inset: 0; display: grid; place-items: center; }
+.room-render canvas { display: block; filter: sepia(.7) saturate(.65); mix-blend-mode: screen; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 17%, #000 72%, transparent); mask-composite: intersect; }
+.has-renderer > .room-art { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .room-art #room-camera { will-change: auto; }
+}
