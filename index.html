@@ -8,16 +8,47 @@
 <title>LilisTech · 从一次相遇开始</title>
 <link rel="icon" href="assets/lilis.svg" type="image/svg+xml">
 <link rel="stylesheet" href="preview-journey.css">
-<link rel="stylesheet" href="preview-room-journey.css">
+<link rel="stylesheet" href="preview-room-journey.css?v=nav1">
 <script defer src="assets/vendor/gsap-3.15.1/gsap.min.js"></script>
 <script defer src="preview-door-light-assets/three.min.js"></script>
 <script defer src="preview-room-render.js"></script>
-<script defer src="preview-room-journey.js?v=20261216"></script>
+<script defer src="preview-room-journey.js?v=nav1"></script>
 </head>
 <body>
+<header class="masthead">
+  <a class="brand" href="#top" aria-label="LilisTech 首页"><img src="assets/lilis.svg" alt=""><span>LilisTech</span></a>
+  <nav class="main-nav" aria-label="主导航">
+    <details class="product-menu">
+      <summary>产品</summary>
+      <div class="product-popover">
+        <ul>
+          <li>
+            <a href="#product">
+              <span class="product-mark agent-mark" aria-hidden="true"></span>
+              <span><strong>LilisAgent</strong><small>本地智能体</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="#memriva">
+              <span class="product-mark memory-mark" aria-hidden="true"></span>
+              <span><strong>Memriva</strong><small>长期记忆引擎</small></span>
+            </a>
+          </li>
+        </ul>
+        <a class="all-products" href="#products">查看全部产品 <span aria-hidden="true">→</span></a>
+      </div>
+    </details>
+    <button class="more-toggle" type="button" aria-label="更多导航" aria-expanded="false" aria-controls="more-links"></button>
+    <div id="more-links">
+      <a href="#belief">理念</a>
+      <a href="#future">未来</a>
+      <a href="#contact">联系</a>
+      <a class="source-link" href="https://github.com/LilisTech" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
 <main id="top">
 <section class="page stage" aria-label="从相遇走向世界" data-scene="0">
-<header class="header"><a class="brand" href="#top" aria-label="回到开场"><img src="assets/lilis.svg" alt=""><span>LilisTech</span></a><a class="about" href="#belief">关于我们 ↗</a></header>
 <div class="story-main">
 <div class="art-frame"><div class="scene door-scene"><svg class="art" viewBox="0 0 650 440" role="img" aria-label="一扇半开的门，暖金色的光落在地面">
 <defs>
@@ -164,16 +195,42 @@
 <footer class="footer"><a href="#belief">了解我们的想法 ↗</a><span class="scroll-hint" aria-hidden="true">滚动继续 ↓</span><nav class="pager" aria-label="故事翻页"><button type="button" id="previous-scene" aria-label="上一幕" disabled>←</button><span class="count" id="scene-count" aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" id="next-scene" aria-label="下一幕">→</button></nav></footer>
 </section>
 <div class="website">
-<header class="site-header"><a class="brand" href="#top" aria-label="回到故事开场"><img src="assets/lilis.svg" alt=""><span>LilisTech</span></a><nav class="site-nav" aria-label="官网导航"><a href="#belief">理念</a><a href="#product">LilisAgent</a><a href="#future">未来</a><a href="#contact">联系</a></nav></header>
 <div class="website-shell">
+<section class="catalogue" id="products" tabindex="-1" aria-labelledby="products-title">
+  <h2 id="products-title">产品</h2>
+  <ul class="product-list">
+    <li id="product" tabindex="-1" aria-labelledby="product-title">
+      <span class="product-mark agent-mark" aria-hidden="true"></span>
+      <div class="product-info">
+        <div class="product-name">
+          <h3 id="product-title">LilisAgent</h3>
+          <span class="product-tag">Windows x64</span>
+        </div>
+        <p>和 Lilis 聊天，把工作交给她。下次打开项目，接着看进度、审阅成果、提出修改。</p>
+        <details class="product-details"><summary>工作方式与费用</summary><h4>一件事如何做完</h4><ol><li>交代目标、材料和限制</li><li>Lilis 在当前权限内处理，保留进度与成果</li><li>你查看原稿、提出修改，再次核对</li><li>由你确认完成，验收说明与成果一起保存</li></ol><h4>数据与模型</h4><p>账户、会话、工作与记忆默认保存在本机<br>模型服务会收到本次调用所需材料，本地保存不表示模型推理在本机执行</p><h4>使用费用</h4><p>桌面版和终端版均可免费使用，模型服务由你选择，费用按服务商的规则计算<br>Memriva 在 Beta 期间免费试用，每次启动时会自动联网激活</p></details>
+      </div>
+      <p class="product-action" id="lilis-release" aria-live="polite">
+        <span hidden></span>
+        <span><a class="text-link" href="https://github.com/LilisTech/LilisAgent/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 LilisAgent ↗</a></span>
+      </p>
+    </li>
+    <li id="memriva" tabindex="-1" aria-labelledby="memriva-title">
+      <span class="product-mark memory-mark" aria-hidden="true"></span>
+      <div class="product-info">
+        <div class="product-name">
+          <h3 id="memriva-title">Memriva</h3>
+          <span class="product-tag">Beta 试用</span>
+        </div>
+        <p>为 Lilis 提供长期记忆。换个模型、开个新会话，也能找回过去聊过的事。记忆保存在本机，启动引擎时需要联网激活。</p>
+      </div>
+      <p class="product-action">
+        <a class="text-link" href="https://activation.lilistech.com/services/memriva" target="_blank" rel="noopener noreferrer">激活指南 ↗</a>
+      </p>
+    </li>
+  </ul>
+</section>
 <div class="website-intro"><div><p class="section-label">LilisTech</p><h2>先给它过去<br>再给它身体</h2></div><p>我们从记忆开始，探索一个能够与人共同生活、拥有连续过去的人工个体<br>眼前在做的事，与更远的方向，分开说清楚</p></div>
 <section class="website-section" id="belief" tabindex="-1" aria-labelledby="belief-title"><div><p class="section-label">理念</p><h2 id="belief-title">模型可以换<br><span>记忆留下来</span></h2></div><div class="section-body"><p>模型是思考的地方，记忆是另一套独立的结构<br>发生过什么，与后来如何理解，分别保留<br>新的解释不抹掉曾经发生的事</p><p>与你相处过的时间有自己的语境和边界<br>不同关系里的记忆，不该被压成一份关于某个人的资料</p><p>记忆是个体的基座<br>经历如何影响判断、如何参与自我形成，仍是我们正在探索的问题</p><a class="text-link" href="https://github.com/LilisTech/.github/blob/main/docs/why.md" target="_blank" rel="noopener noreferrer">为什么是记忆 为什么是一百年 ↗</a></div></section>
-<section class="website-section" id="product" tabindex="-1" aria-labelledby="product-title"><div><p class="section-label">正在做的事</p><h2 id="product-title">LilisAgent</h2></div><div class="section-body"><p>一个免费的本地 Agent<br>你可以持续与它对话，也可以交办一件事<br>查看完整成果，提出修改，再由你确认完成<br>下次打开，还能接着处理原来的工作</p><p class="status">Windows x64 · 桌面版与终端版</p><details class="product-details"><summary>了解当前状态与工作方式</summary><h3>一件事如何做完</h3><ol><li>交代目标、材料和限制</li><li>Lilis 在当前权限内处理，保留进度与成果</li><li>你查看原稿、提出修改，再次核对</li><li>由你确认完成，验收说明与成果一起保存</li></ol><h3>数据与模型</h3><p>账户、会话、工作与记忆默认保存在本机<br>模型服务会收到本次调用所需材料，本地保存不表示模型推理在本机执行</p><h3>使用费用</h3><p>Lilis 免费使用，模型服务由你选择，费用按服务商的规则计算<br>Memriva 在 Beta 期间免费试用，每次启动时会自动联网激活</p></details>
-<p class="status" id="lilis-release" aria-live="polite">
-  <span hidden></span>
-  <span><a class="text-link" href="https://github.com/LilisTech/LilisAgent/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 LilisAgent ↗</a></span>
-</p>
-</div></section>
 <section class="website-section" id="progress" tabindex="-1" aria-labelledby="progress-title"><div><p class="section-label">使用体验</p><h2 id="progress-title">换个模型<br><span>接着上次聊</span></h2></div><div class="section-body">
 <dl class="progress-list">
   <div><dt>对话</dt><dd>会话保存在你的电脑上。换一个模型，仍能在原来的会话里接着聊。</dd></div>

@@ -13,7 +13,32 @@
   const count = document.getElementById('scene-count');
   const hint = document.querySelector('.scroll-hint');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const sections = new Set(['#belief', '#product', '#progress', '#future', '#contact']);
+  const navigation = document.querySelector('.main-nav');
+  const productMenu = navigation.querySelector('.product-menu');
+  const moreToggle = navigation.querySelector('.more-toggle');
+  const moreOpen = () => moreToggle.getAttribute('aria-expanded') === 'true';
+
+  function closeMenus() {
+    productMenu.open = false;
+    moreToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  matchMedia('(max-width: 790px)').addEventListener('change', closeMenus);
+  productMenu.addEventListener('toggle', () => {
+    if (productMenu.open) moreToggle.setAttribute('aria-expanded', 'false');
+  });
+  moreToggle.addEventListener('click', () => {
+    productMenu.open = false;
+    moreToggle.setAttribute('aria-expanded', String(!moreOpen()));
+  });
+  document.addEventListener('click', event => {
+    if (!navigation.contains(event.target) || event.target.closest('a')) closeMenus();
+  });
+  document.addEventListener('focusin', event => {
+    if (!productMenu.contains(event.target)) productMenu.open = false;
+    if (!navigation.contains(event.target)) moreToggle.setAttribute('aria-expanded', 'false');
+  });
+  const sections = new Set(['#products', '#product', '#memriva', '#belief', '#progress', '#future', '#contact']);
   let current = 0;
   let wheelLocked = false;
   let wheelDirection = 0;
@@ -44,6 +69,7 @@
   }
 
   function lockOpeningLayout() {
+    if (root.classList.contains('site-mode')) return;
     copy.style.setProperty('--opening-copy-height', `${panels[0].getBoundingClientRect().height}px`);
   }
   window.addEventListener('resize', lockOpeningLayout);
@@ -148,18 +174,19 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     showScene(0, true);
     if (updateHistory && location.hash !== '#top') history.pushState(null, '', '#top');
-    document.querySelector('.header .brand').focus({ preventScroll: true });
+    document.querySelector('.masthead .brand').focus({ preventScroll: true });
   }
 
   function advanceScene(direction) {
     if (direction > 0 && current === panels.length - 1) {
-      enterWebsite('#belief');
+      enterWebsite('#products');
       return;
     }
     showScene(current + direction);
   }
 
   window.addEventListener('wheel', event => {
+    if (productMenu.open || moreOpen()) return;
     if (!root.classList.contains('paging') || event.ctrlKey || !event.deltaY) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
@@ -173,6 +200,14 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
+    if (productMenu.open || moreOpen()) {
+      if (event.key === 'Escape') {
+        const trigger = productMenu.open ? productMenu.querySelector('summary') : moreToggle;
+        closeMenus();
+        trigger.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (!root.classList.contains('paging') || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest('input,textarea,select,[contenteditable]')) return;
     if (event.key === ' ' && event.target.closest('a,button,summary')) return;
@@ -217,6 +252,7 @@
     });
   });
   window.addEventListener('popstate', () => {
+    closeMenus();
     if (sections.has(location.hash)) enterWebsite(location.hash, false);
     else returnToStory(false);
   });
