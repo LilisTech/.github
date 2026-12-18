@@ -24,6 +24,7 @@ LilisTech 在做一件事：让智能拥有一个连续的过去。模型可以�
 
 ## 参与
 
+- **[支持 LilisTech / 赞助](https://github.com/LilisTech/.github/blob/main/docs/sponsor.md)**：支付宝或微信扫码，支持持续开发。
 - [贡献指南](https://github.com/LilisTech/.github/blob/main/CONTRIBUTING.md)
 - [安全问题](https://github.com/LilisTech/.github/blob/main/SECURITY.md)
 - 联系：<lilistech@outlook.com>

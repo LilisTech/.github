@@ -24,6 +24,7 @@ The full argument is in [why memory, why a hundred years](https://github.com/Lil
 
 ## Getting involved
 
+- **[Support LilisTech](https://github.com/LilisTech/.github/blob/main/docs/sponsor.md)**: support ongoing development via Alipay or WeChat Pay.
 - [Contributing](https://github.com/LilisTech/.github/blob/main/CONTRIBUTING.md)
 - [Security](https://github.com/LilisTech/.github/blob/main/SECURITY.md)
 - Contact: <lilistech@outlook.com>
